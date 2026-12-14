@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gillianedgroudnitski.github.io/sitemap.xml
