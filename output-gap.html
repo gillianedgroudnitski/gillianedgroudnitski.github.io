@@ -32,19 +32,26 @@
     <div class="wrap">
       <h1>Australian Output Gap</h1>
       <p class="lede">Nowcasts of the Australian output gap from my mixed-frequency multivariate Beveridge&ndash;Nelson model, based on <a href="https://doi.org/10.1111/1475-4932.70065">my <em>Economic Record</em> paper</a>. <a href="https://gillianedgroudnitski.github.io/output-gap-nowcast/">Open the dashboard full screen</a>.</p>
-      <iframe id="og-frame" class="dash-frame" src="/output-gap-nowcast/" title="Australian output gap nowcast dashboard" loading="lazy"></iframe>
+      <iframe id="og-frame" class="dash-frame" src="/output-gap-nowcast/" title="Australian output gap nowcast dashboard" scrolling="no"></iframe>
       <script>
         (function () {
           var f = document.getElementById('og-frame');
           function fit() {
             try {
               var d = f.contentDocument;
-              if (d && d.documentElement) f.style.height = d.documentElement.scrollHeight + 'px';
+              if (d && d.body) f.style.height = (d.body.scrollHeight + 8) + 'px';
             } catch (e) {}
           }
           f.addEventListener('load', function () {
+            try {
+              var d = f.contentDocument;
+              var base = d.createElement('base'); base.target = '_top'; d.head.appendChild(base);
+              var st = d.createElement('style');
+              st.textContent = 'body > header, body > footer { display: none !important; } body { margin: 0; overflow: hidden; } body > main { padding-top: 20px; }';
+              d.head.appendChild(st);
+              new ResizeObserver(fit).observe(d.body);
+            } catch (e) {}
             fit();
-            try { new ResizeObserver(fit).observe(f.contentDocument.documentElement); } catch (e) {}
           });
           window.addEventListener('resize', fit);
         })();
