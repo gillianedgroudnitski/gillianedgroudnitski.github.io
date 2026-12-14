@@ -47,7 +47,7 @@
               var d = f.contentDocument;
               var base = d.createElement('base'); base.target = '_top'; d.head.appendChild(base);
               var st = d.createElement('style');
-              st.textContent = 'body > header, body > footer { display: none !important; } body { margin: 0; overflow: hidden; } body > main { padding-top: 20px; }';
+              st.textContent = '.viz-root > header > :not(#preview-banner), .viz-root > footer { display: none !important; } body { margin: 0; overflow: hidden; } .viz-root > header { padding-top: 0; padding-bottom: 0; } .viz-root > main { padding-top: 16px; }';
               d.head.appendChild(st);
               new ResizeObserver(fit).observe(d.body);
             } catch (e) {}
