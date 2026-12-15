@@ -56,11 +56,11 @@ p { margin: 0 0 14px; }
 
 /* Home */
 .intro { display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: start; }
-.intro img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); display: block; }
+.photo img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); display: block; }
 .intro h1 { margin-bottom: 18px; }
 @media (max-width: 720px) {
   .intro { grid-template-columns: 1fr; gap: 24px; }
-  .intro img { max-width: 220px; }
+  .intro .photo { max-width: 240px; }
 }
 
 .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
@@ -108,3 +108,4 @@ p { margin: 0 0 14px; }
 
 /* Output gap dashboard embed */
 .dash-frame { display: block; width: 100%; height: 1400px; margin-top: 8px; border: 0; background: transparent; }
+
